@@ -15,6 +15,10 @@ const TO_EMAIL = process.env.BOOKING_TO_EMAIL || 'aainasaini@gmail.com';
 app.use(express.json({ limit: '250kb' }));
 app.use(express.static(path.join(__dirname)));
 
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
