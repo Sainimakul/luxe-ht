@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUXE — Indian Luxury Resorts &amp; Heritage Stays</title>
+  <meta name="description" content="LUXE curates heritage villas, coastal retreats, and boutique sanctuaries across Udaipur, Goa, Jaipur, Kerala, and Rishikesh.">
+  <meta name="author" content="Aaina Saini">
+  <meta property="og:title" content="LUXE — Indian Luxury Resorts">
+  <meta property="og:description" content="Sun-drenched villas, coastal suites, and direct reservations.">
+  <meta property="og:image" content="images/slider1.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxe-theme.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="LUXE Home">LUXE<span class="brand-dot"></span></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="hotel.html">Stays</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-luxe btn-luxe-primary btn-sm" data-open-booking="aegean-cliff-villa" data-magnetic>
+          <span>Book Now</span>
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay" aria-label="Mobile menu">
+    <nav>
+      <a href="index.html" class="active">Home <span>01</span></a>
+      <a href="hotel.html">Stays <span>02</span></a>
+      <a href="services.html">Services <span>03</span></a>
+      <a href="blog.html">Journal <span>04</span></a>
+      <a href="contact.html">Contact <span>05</span></a>
+    </nav>
+    <div class="mobile-nav-meta">
+      <button type="button" class="btn-luxe btn-luxe-primary" data-open-booking="aegean-cliff-villa"><span>Reserve Your Stay</span></button>
+      <span>24 Lake Pichola Road, Udaipur · aainasaini@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Kinetic Full-Viewport Hero -->
+  <section class="hero" aria-label="Featured resorts">
+    <div class="hero-slides">
+      <div class="hero-slide is-active"
+           data-eyebrow="Lake Pichola Heritage Villa · Udaipur"
+           data-line1="Slow mornings by the"
+           data-line2="<em>Aravalli</em> horizon"
+           data-copy="Whitewashed heritage suites overlooking Lake Pichola, shaped by hand-troweled lime plaster, sandstone courtyards, and warm Rajasthani hospitality."
+           data-hotel="aegean-cliff-villa">
+        <div class="hero-slide-bg" style="background-image: url('images/slider1.jpg');"></div>
+      </div>
+      <div class="hero-slide"
+           data-eyebrow="Morjim Coastal Retreat · North Goa"
+           data-line1="Carved for sunlit"
+           data-line2="<em>coastal</em> stillness"
+           data-copy="Wake steps from quiet Arabian Sea sands with palm courtyards, coastal spice dining, and golden-hour sunset walks along Morjim Beach."
+           data-hotel="bora-coastal-retreat">
+        <div class="hero-slide-bg" style="background-image: url('images/slider2.jpg');"></div>
+      </div>
+      <div class="hero-slide"
+           data-eyebrow="The Courtyard Atelier House · Jaipur"
+           data-line1="An intimate place to"
+           data-line2="<em>savor</em> every hour"
+           data-copy="Hand-block printed linens, blue-pottery ceramics, and quiet sandstone terraces curated for travelers who value slow Indian luxury."
+           data-hotel="dmorvie-atelier">
+        <div class="hero-slide-bg" style="background-image: url('images/slider3.jpg');"></div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow light hero-eyebrow">Lake Pichola Heritage Villa · Udaipur</span>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Slow mornings by the</span></span>
+            <span class="line-mask"><span class="line-inner"><em>Aravalli</em> horizon</span></span>
+          </h1>
+          <p class="hero-copy">Whitewashed heritage suites overlooking Lake Pichola, shaped by hand-troweled lime plaster, sandstone courtyards, and warm Rajasthani hospitality.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-luxe btn-luxe-primary hero-book-btn" data-open-booking="aegean-cliff-villa" data-magnetic data-cursor="BOOK">
+              <span>Book Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <a href="hotel.html" class="btn-luxe btn-luxe-ghost" data-magnetic>
+              <span>Explore Stays</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <span class="hero-counter">01 / 03</span>
+          <div class="hero-dots" role="tablist" aria-label="Slide selector">
+            <button type="button" class="hero-dot is-active" aria-label="Slide 1"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 2"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 3"></button>
+          </div>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow" data-hero-prev aria-label="Previous slide">&larr;</button>
+            <button type="button" class="hero-arrow" data-hero-next aria-label="Next slide">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Availability Bar (Opens Step-by-Step Booking Drawer) -->
+  <div class="container availability-wrap" data-reveal>
+    <form class="availability-bar" id="availability-form">
+      <div class="avail-field">
+        <label for="avail-hotel">Select Sanctuary</label>
+        <select id="avail-hotel">
+          <option value="aegean-cliff-villa">Lake Pichola Heritage Villa · Udaipur</option>
+          <option value="bora-coastal-retreat">Morjim Coastal Retreat · North Goa</option>
+          <option value="dmorvie-atelier">The Courtyard Atelier House · Jaipur</option>
+          <option value="solstice-bay-resort">Varkala Cliff Resort · Kerala</option>
+          <option value="terracotta-palm">Aravalli Stone House · Udaipur</option>
+          <option value="casa-saffron">Saffron Sand Sanctuary · Jodhpur</option>
+        </select>
+      </div>
+      <div class="avail-field">
+        <label for="avail-checkin">Check In</label>
+        <input type="date" id="avail-checkin">
+      </div>
+      <div class="avail-field">
+        <label for="avail-checkout">Check Out</label>
+        <input type="date" id="avail-checkout">
+      </div>
+      <button type="submit" class="avail-submit" data-cursor="CHECK">
+        <span>Check Availability</span>
+        <small>Open Date Drawer &rarr;</small>
+      </button>
+    </form>
+  </div>
+
+  <!-- Stats Strip -->
+  <section class="container">
+    <div class="stats-grid">
+      <div class="stat-card" data-reveal>
+        <div class="stat-value"><span data-count="24">0</span><span class="suffix">k+</span></div>
+        <div class="stat-label">Happy Guests</div>
+      </div>
+      <div class="stat-card" data-reveal style="--reveal-delay:0.08s">
+        <div class="stat-value"><span data-count="9">0</span><span class="suffix">.</span><span data-count="8">0</span></div>
+        <div class="stat-label">Guest Rating</div>
+      </div>
+      <div class="stat-card" data-reveal style="--reveal-delay:0.16s">
+        <div class="stat-value"><span data-count="12">0</span></div>
+        <div class="stat-label">Indian Sanctuaries</div>
+      </div>
+      <div class="stat-card" data-reveal style="--reveal-delay:0.24s">
+        <div class="stat-value"><span data-count="100">0</span><span class="suffix">%</span></div>
+        <div class="stat-label">Direct Concierge</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Linked Kinetic Marquee -->
+  <div class="kinetic-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Udaipur <em>Lake Pichola</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">North Goa <em>Coastline</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">Jaipur <em>Courtyard Houses</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">Kerala <em>Backwaters</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">Udaipur <em>Lake Pichola</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">North Goa <em>Coastline</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">Jaipur <em>Courtyard Houses</em> <i class="marquee-sep"></i></span>
+      <span class="marquee-item">Kerala <em>Backwaters</em> <i class="marquee-sep"></i></span>
+    </div>
+  </div>
+
+  <!-- Featured Hotels -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Signature Collection</span>
+          <h2>Handpicked sanctuaries across India</h2>
+        </div>
+        <a href="hotel.html" class="btn-luxe btn-luxe-outline btn-sm" data-reveal data-magnetic>
+          <span>View All Stays</span>
+        </a>
+      </div>
+
+      <article class="featured-main" data-reveal data-tilt>
+        <div class="featured-media" data-shutter>
+          <img src="images/hotel_feture_1.jpg" alt="Lake Pichola Heritage Villa infinity terrace">
+          <div class="price-badge"><small>From</small>₹18,500 / night</div>
+        </div>
+        <div class="featured-body">
+          <span class="eyebrow">Flagship · Udaipur, Rajasthan</span>
+          <h3>Lake Pichola Heritage Villa</h3>
+          <p>Set beside calm palace waters, our flagship Udaipur residence pairs private plunge pools with uninterrupted sunset views, handloom suites, and a sandstone breakfast terrace.</p>
+          <div class="meta-pills">
+            <span class="meta-pill">Infinity Pool</span>
+            <span class="meta-pill">Breakfast Included</span>
+            <span class="meta-pill">Sea Terrace</span>
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-luxe btn-luxe-primary" data-open-booking="aegean-cliff-villa" data-magnetic data-cursor="BOOK">
+              <span>Book Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="featured-duo">
+        <article class="hotel-card" data-reveal data-tilt>
+          <div class="hotel-card-media" data-shutter>
+            <img src="images/hotel_feture_2.jpg" alt="Morjim Coastal Retreat">
+            <div class="price-badge"><small>From</small>₹14,000 / night</div>
+          </div>
+          <div class="hotel-card-body">
+            <span class="hotel-card-location">North Goa, Goa</span>
+            <h3>Morjim Coastal Retreat</h3>
+            <p>Palm-shaded garden suites wrapped around saltwater pools, airy timber pergolas, and direct footpath access to quiet North Goa shores.</p>
+            <div class="hotel-card-footer">
+              <div class="hotel-card-rate">₹14,000 <span>/ night</span></div>
+              <button type="button" class="btn-luxe btn-luxe-primary btn-sm" data-open-booking="bora-coastal-retreat" data-cursor="BOOK"><span>Book Now</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hotel-card" data-reveal style="--reveal-delay:0.12s" data-tilt>
+          <div class="hotel-card-media" data-shutter>
+            <img src="images/hotel_feture_3.jpg" alt="The Courtyard Atelier House">
+            <div class="price-badge"><small>From</small>₹16,500 / night</div>
+          </div>
+          <div class="hotel-card-body">
+            <span class="hotel-card-location">Jaipur, Rajasthan</span>
+            <h3>The Courtyard Atelier House</h3>
+            <p>Restored haveli suites framed by frangipani courtyards, Jaipur pottery studios, and lantern-lit rooftop evenings.</p>
+            <div class="hotel-card-footer">
+              <div class="hotel-card-rate">₹16,500 <span>/ night</span></div>
+              <button type="button" class="btn-luxe btn-luxe-primary btn-sm" data-open-booking="dmorvie-atelier" data-cursor="BOOK"><span>Book Now</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned Scroll-Linked Horizontal Gallery Strip -->
+  <section class="kinetic-strip-section" aria-label="Resort atmosphere gallery">
+    <div class="kinetic-strip-sticky">
+      <div class="container kinetic-strip-head">
+        <div>
+          <span class="eyebrow">Life at LUXE</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 4vw, 3.2rem); margin-top: 10px;">Scroll through the moments</h2>
+        </div>
+        <div class="kinetic-strip-controls">
+          <span class="kinetic-strip-count" id="strip-count">01 / 05</span>
+          <div class="kinetic-strip-bar"><i id="strip-bar-fill"></i></div>
+          <div class="kinetic-strip-arrows">
+            <button type="button" id="strip-prev" aria-label="Previous moment">&larr;</button>
+            <button type="button" id="strip-next" aria-label="Next moment">&rarr;</button>
+          </div>
+        </div>
+      </div>
+      <div class="kinetic-strip-viewport">
+        <div class="kinetic-strip-track">
+          <div class="kinetic-tile">
+            <img src="images/tab_img_1.jpg" alt="Regional harvest dining">
+            <div class="kinetic-tile-cap"><small>01 · Dining</small><h4>Harvest Terrace</h4></div>
+          </div>
+          <div class="kinetic-tile">
+            <img src="images/tab_img_4.jpg" alt="Infinity swimming pool">
+            <div class="kinetic-tile-cap"><small>02 · Poolside</small><h4>Infinity Edge</h4></div>
+          </div>
+          <div class="kinetic-tile">
+            <img src="images/tab_img_5.jpg" alt="Botanical thermal spa">
+            <div class="kinetic-tile-cap"><small>03 · Wellness</small><h4>Terracotta Spa</h4></div>
+          </div>
+          <div class="kinetic-tile">
+            <img src="images/tab_img_2.jpg" alt="Sunset aperitif bar">
+            <div class="kinetic-tile-cap"><small>04 · Evening</small><h4>Aperitif Lounge</h4></div>
+          </div>
+          <div class="kinetic-tile">
+            <img src="images/tab_img_6.jpg" alt="Open-air movement pavilion">
+            <div class="kinetic-tile-cap"><small>05 · Movement</small><h4>Open-Air Studio</h4></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Facilities Tabs -->
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow center">Resort Facilities</span>
+        <h2>Crafted for <em>unhurried</em> days</h2>
+      </div>
+
+      <div class="tabs-nav-luxe" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="restaurant">Restaurant</button>
+        <button type="button" class="tab-btn" data-tab="bar">Aperitif Bar</button>
+        <button type="button" class="tab-btn" data-tab="pickup">Chauffeur</button>
+        <button type="button" class="tab-btn" data-tab="pool">Infinity Pool</button>
+        <button type="button" class="tab-btn" data-tab="spa">Thermal Spa</button>
+        <button type="button" class="tab-btn" data-tab="gym">Studio Gym</button>
+      </div>
+
+      <div class="tab-panel is-active" data-panel="restaurant">
+        <div class="tab-panel-img"><img src="images/tab_img_1.jpg" alt="LUXE Restaurant"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Seasonal Kitchen</span>
+          <h3>Harvest Terrace Restaurant</h3>
+          <p>Regional menus celebrating heirloom Rajasthan millets, fresh Goan coastal catch, wood-fired flatbreads, and house botanical coolers served beneath courtyard lanterns.</p>
+          <div class="service-hours"><span>Daily Hours</span><strong>7:30 AM – 10:30 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="bar">
+        <div class="tab-panel-img"><img src="images/tab_img_2.jpg" alt="LUXE Aperitif Bar"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Golden Hour</span>
+          <h3>Cliffside Aperitif Bar</h3>
+          <p>Botanical coolers and aperitifs infused with gondhoraj lime, basil, kokum, and smoked jaggery poured alongside warm acoustic sets at dusk.</p>
+          <div class="service-hours"><span>Daily Hours</span><strong>4:00 PM – 12:30 AM</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="pickup">
+        <div class="tab-panel-img"><img src="images/tab_img_3.jpg" alt="Private Chauffeur Transfer"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Seamless Arrival</span>
+          <h3>Private Airport &amp; Port Pick-up</h3>
+          <p>Step straight into a cool linen-lined sedan or private wooden boat launch arranged seamlessly from the moment you submit your reservation request.</p>
+          <div class="service-hours"><span>Availability</span><strong>24/7 On Request</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="pool">
+        <div class="tab-panel-img"><img src="images/tab_img_4.jpg" alt="Infinity Swimming Pool"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Saltwater Horizon</span>
+          <h3>Caldera Infinity Pool</h3>
+          <p>Heated saltwater terraces framed by travertine sunbeds, chilled eucalyptus towels, and uninterrupted panoramic vistas across the calm lake and hills.</p>
+          <div class="service-hours"><span>Daily Hours</span><strong>6:30 AM – 9:00 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="spa">
+        <div class="tab-panel-img"><img src="images/tab_img_5.jpg" alt="Terracotta Thermal Spa"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Vaulted Stone</span>
+          <h3>Terracotta Thermal Spa</h3>
+          <p>Ayurvedic herbal poultices, warm mineral soak basins, and sandalwood-vetiver massages tailored to reset body and breath after travel.</p>
+          <div class="service-hours"><span>Daily Hours</span><strong>9:00 AM – 9:30 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="gym">
+        <div class="tab-panel-img"><img src="images/tab_img_6.jpg" alt="Open-air Movement Studio"></div>
+        <div class="tab-panel-body">
+          <span class="eyebrow">Mindful Movement</span>
+          <h3>Sunlit Studio &amp; Gym</h3>
+          <p>Oak reformer equipment, kettlebells, free weights, and sunrise mat sessions held on our breezy cliffside terrace overlooking the gardens and horizon.</p>
+          <div class="service-hours"><span>Daily Hours</span><strong>6:00 AM – 10:00 PM</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow center light">Guest Reflections</span>
+        <h2>Stories from <em>returning</em> travelers</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="quote-card" data-reveal>
+          <div class="quote-mark">&ldquo;</div>
+          <blockquote>The warmth of the limestone walls at sunset and breakfast served right beside our plunge pool felt straight out of a film.</blockquote>
+          <div class="quote-author"><span>Meera Kapoor</span><span class="quote-stars">★★★★★</span></div>
+        </article>
+        <article class="quote-card" data-reveal style="--reveal-delay:0.1s">
+          <div class="quote-mark">&ldquo;</div>
+          <blockquote>From booking our exact dates online to the private boat waiting at the dock, every tiny detail was effortless.</blockquote>
+          <div class="quote-author"><span>Daniel &amp; Clara Ross</span><span class="quote-stars">★★★★★</span></div>
+        </article>
+        <article class="quote-card" data-reveal style="--reveal-delay:0.2s">
+          <div class="quote-mark">&ldquo;</div>
+          <blockquote>The Terracotta Spa ritual and late-evening jazz under the olive trees made it our favorite coastal week in years.</blockquote>
+          <div class="quote-author"><span>Rohan Deshmukh</span><span class="quote-stars">★★★★★</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">The LUXE Journal</span>
+          <h2>Notes from across India</h2>
+        </div>
+        <a href="blog.html" class="btn-luxe btn-luxe-outline btn-sm" data-reveal><span>All Stories</span></a>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card" data-article="1" data-reveal data-cursor="READ">
+          <div class="blog-card-media">
+            <img src="images/image-1.jpg" alt="Lake Pichola heritage architecture">
+            <div class="blog-date-badge"><strong>14</strong><span>May</span></div>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-meta">Architecture · 5 min read</span>
+            <h3>Designing Slow Mornings by Lake Pichola</h3>
+            <p>How traditional araish lime plaster, natural shade, and sandstone courtyards shape calm spaces.</p>
+            <span class="blog-read-more">Read Story &rarr;</span>
+          </div>
+        </article>
+        <article class="blog-card" data-article="2" data-reveal style="--reveal-delay:0.1s" data-cursor="READ">
+          <div class="blog-card-media">
+            <img src="images/image-2.jpg" alt="LUXE kitchen harvest table">
+            <div class="blog-date-badge"><strong>02</strong><span>Jun</span></div>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-meta">Culinary · 4 min read</span>
+            <h3>Seasonal Harvest Table at the LUXE Kitchen</h3>
+            <p>Inside our pantry of heirloom millets, wild kokum, saffron, and regional evening menus.</p>
+            <span class="blog-read-more">Read Story &rarr;</span>
+          </div>
+        </article>
+        <article class="blog-card" data-article="3" data-reveal style="--reveal-delay:0.2s" data-cursor="READ">
+          <div class="blog-card-media">
+            <img src="images/image-3.jpg" alt="Kerala backwaters and coastal trails">
+            <div class="blog-date-badge"><strong>19</strong><span>Jun</span></div>
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-meta">Travel · 6 min read</span>
+            <h3>A Quiet Guide to Backwaters, Coves &amp; Trails</h3>
+            <p>Sunrise Varkala cliff walks, Lake Pichola shikaras, and quiet Aravalli ridge trails.</p>
+            <span class="blog-read-more">Read Story &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="container" style="padding-bottom: 100px;">
+    <div class="cta-band" data-reveal="scale">
+      <div>
+        <span class="eyebrow light">Direct Booking Benefits</span>
+        <h2>Ready for your next escape?</h2>
+        <p>Select your dates in our step-by-step reservation drawer and send your request directly to our concierge desk.</p>
+      </div>
+      <button type="button" class="btn-luxe btn-luxe-dark" data-open-booking="aegean-cliff-villa" data-magnetic data-cursor="BOOK">
+        <span>Select Dates &amp; Book</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color:var(--ivory);">LUXE<span class="brand-dot"></span></a>
+          <p>Heritage Indian palaces, coastal retreats, and quiet hospitality across Udaipur, Goa, Kerala, and the Himalayas.</p>
+          <div class="social-row">
+            <a href="mailto:aainasaini@gmail.com" aria-label="Email">&#9993;</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">PT</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hotel.html">Stays</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Journal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Facilities</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Restaurant</a></li>
+            <li><a href="services.html">Aperitif Bar</a></li>
+            <li><a href="services.html">Chauffeur Pick-up</a></li>
+            <li><a href="services.html">Infinity Pool</a></li>
+            <li><a href="services.html">Thermal Spa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Private Dispatch</h4>
+          <p style="color:rgba(250,246,240,0.68); font-size:0.9rem;">Seasonal openings, harvest dinners, and direct booking offers.</p>
+          <form class="subscribe-form">
+            <input type="email" placeholder="Your email address" required aria-label="Email address">
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LUXE Resorts. All rights reserved.</span>
+        <span>Designed &amp; curated by <a href="mailto:aainasaini@gmail.com">Aaina Saini</a> · <a href="mailto:aainasaini@gmail.com">aainasaini@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/luxe-app.js"></script>
+</body>
+</html>
