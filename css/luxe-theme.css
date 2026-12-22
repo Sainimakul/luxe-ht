@@ -3049,6 +3049,49 @@ p {
   font-size: 0.86rem;
 }
 
+/* Submission confirmation modal */
+.confirm-modal {
+  width: min(100%, 460px);
+  padding: 36px 28px 30px;
+  text-align: center;
+}
+
+.confirm-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  float: none;
+  margin: 0;
+  width: 38px;
+  height: 38px;
+  font-size: 1.4rem;
+}
+
+.confirm-modal .booking-success {
+  padding: 8px 4px 0;
+}
+
+.confirm-modal .eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.confirm-modal .booking-success h4 {
+  font-size: 2rem;
+}
+
+.confirm-modal .booking-success p {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin: 0 auto 22px;
+  max-width: 360px;
+}
+
+.confirm-modal .ref-badge {
+  margin: 4px 0 18px;
+}
+
 .drawer-foot {
   padding: 16px 28px 22px;
   border-top: 1px solid var(--border);

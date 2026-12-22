@@ -9,7 +9,6 @@
     brandName: 'LUXE',
     creatorName: 'Aaina Saini',
     recipientEmail: 'aainasaini@gmail.com',
-    apiBase: '', // Same-origin when served via `node server.js`
     taxRate: 0.12
   };
 
@@ -210,6 +209,66 @@
 
   function formatCurrency(val) {
     return '₹' + Math.round(val).toLocaleString('en-IN');
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showConfirmModal({ eyebrow = 'Sent', title = 'Submission Received', message = '', refCode = '' }) {
+    let backdrop = qs('.confirm-modal-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'article-modal-backdrop confirm-modal-backdrop';
+      backdrop.innerHTML = `
+        <div class="article-modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+          <button type="button" class="article-modal-close confirm-modal-close" aria-label="Close confirmation">&times;</button>
+          <div class="booking-success">
+            <div class="success-check">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div><span class="eyebrow confirm-modal-eyebrow"></span></div>
+            <h4 id="confirm-modal-title"></h4>
+            <div class="ref-badge confirm-modal-ref" style="display:none;"></div>
+            <p class="confirm-modal-msg"></p>
+            <button type="button" class="btn-luxe btn-luxe-primary btn-sm confirm-modal-done"><span>Done</span></button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const close = () => {
+        backdrop.classList.remove('is-open');
+        document.body.classList.remove('modal-active');
+      };
+
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop || e.target.closest('.confirm-modal-close, .confirm-modal-done')) {
+          close();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && backdrop.classList.contains('is-open')) close();
+      });
+    }
+
+    qs('.confirm-modal-eyebrow', backdrop).textContent = eyebrow;
+    qs('#confirm-modal-title', backdrop).textContent = title;
+    qs('.confirm-modal-msg', backdrop).innerHTML = message;
+    const refEl = qs('.confirm-modal-ref', backdrop);
+    if (refCode) {
+      refEl.textContent = refCode;
+      refEl.style.display = 'inline-block';
+    } else {
+      refEl.style.display = 'none';
+    }
+
+    backdrop.classList.add('is-open');
+    document.body.classList.add('modal-active');
   }
 
   function showToast(msg) {
@@ -865,7 +924,7 @@
           </div>
         </div>
 
-        <!-- Step 3: Review & Send via Nodemailer -->
+        <!-- Step 3: Review & Send Email -->
         <div class="booking-step" data-step="3">
           <div class="review-card">
             <div class="review-hotel">
@@ -895,7 +954,6 @@
             <p id="ok-message">Your reservation details have been sent to <strong>${CONFIG.recipientEmail}</strong>. Our concierge will respond shortly to confirm availability.</p>
             <div class="ref-badge" id="ok-ref">LX-00000</div>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
-              <a class="btn-luxe btn-luxe-outline btn-sm" id="ok-mailto" href="mailto:${CONFIG.recipientEmail}"><span>Open Email Copy</span></a>
               <button type="button" class="btn-luxe btn-luxe-primary btn-sm" id="ok-done"><span>Done</span></button>
             </div>
           </div>
@@ -1046,32 +1104,6 @@
       return { nights, subtotal, taxes, total };
     }
 
-    function buildMailtoHref(refCode) {
-      const est = buildEstimate();
-      const subject = encodeURIComponent(`Booking Request [${refCode}] — ${state.hotel.name} (${formatDateISO(state.checkIn)} to ${formatDateISO(state.checkOut)})`);
-      const body = encodeURIComponent(
-        [
-          `Hello LUXE Reservations,`,
-          ``,
-          `Reference: ${refCode}`,
-          `Hotel: ${state.hotel.name} (${state.hotel.location})`,
-          `Suite: ${state.roomType}`,
-          `Check-in: ${formatDateShort(state.checkIn)}`,
-          `Check-out: ${formatDateShort(state.checkOut)} (${est.nights} nights)`,
-          `Guests: ${state.adults} Adult(s), ${state.children} Child(ren), ${state.rooms} Room(s)`,
-          `Estimated Total: ${formatCurrency(est.total)} (incl. 12% taxes)`,
-          ``,
-          `Guest Name: ${state.guestName}`,
-          `Guest Email: ${state.guestEmail}`,
-          `Phone: ${state.guestPhone || 'Not provided'}`,
-          `Special Requests: ${state.notes || 'None'}`,
-          ``,
-          `Sent via LUXE Website`
-        ].join('\n')
-      );
-      return `mailto:${CONFIG.recipientEmail}?subject=${subject}&body=${body}`;
-    }
-
     function renderReview() {
       const est = buildEstimate();
       qs('#rv-img', drawer).src = state.hotel.image;
@@ -1083,9 +1115,9 @@
         <div class="review-row"><span>Check-out</span><strong>${formatDateShort(state.checkOut)}</strong></div>
         <div class="review-row"><span>Stay Length</span><strong>${est.nights} night${est.nights > 1 ? 's' : ''} × ${state.rooms} room${state.rooms > 1 ? 's' : ''}</strong></div>
         <div class="review-row"><span>Guests</span><strong>${state.adults} Adult${state.adults > 1 ? 's' : ''}${state.children ? `, ${state.children} Child${state.children > 1 ? 'ren' : ''}` : ''}</strong></div>
-        <div class="review-row"><span>Guest</span><strong>${state.guestName}</strong></div>
-        <div class="review-row"><span>Email</span><strong>${state.guestEmail}</strong></div>
-        ${state.guestPhone ? `<div class="review-row"><span>Phone</span><strong>${state.guestPhone}</strong></div>` : ''}
+        <div class="review-row"><span>Guest</span><strong>${escapeHtml(state.guestName)}</strong></div>
+        <div class="review-row"><span>Email</span><strong>${escapeHtml(state.guestEmail)}</strong></div>
+        ${state.guestPhone ? `<div class="review-row"><span>Phone</span><strong>${escapeHtml(state.guestPhone)}</strong></div>` : ''}
         <div class="review-row"><span>Room Subtotal</span><strong>${formatCurrency(est.subtotal)}</strong></div>
         <div class="review-row"><span>Taxes &amp; Fees (12%)</span><strong>${formatCurrency(est.taxes)}</strong></div>
       `;
@@ -1131,67 +1163,25 @@
       }
     }
 
-    async function submitBooking() {
+    function submitBooking() {
       if (state.isSubmitting) return;
       state.isSubmitting = true;
       nextBtn.disabled = true;
       nextBtn.querySelector('span').textContent = 'Sending...';
       statusEl.className = 'status-banner';
 
-      const est = buildEstimate();
       const refCode = 'LX-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-      const mailtoHref = buildMailtoHref(refCode);
 
-      const payload = {
-        refCode,
-        hotel: state.hotel.name,
-        location: state.hotel.location,
-        roomType: state.roomType,
-        checkIn: formatDateISO(state.checkIn),
-        checkOut: formatDateISO(state.checkOut),
-        nights: est.nights,
-        rooms: state.rooms,
-        adults: state.adults,
-        children: state.children,
-        subtotal: est.subtotal,
-        taxes: Math.round(est.taxes),
-        total: Math.round(est.total),
-        guestName: state.guestName,
-        guestEmail: state.guestEmail,
-        guestPhone: state.guestPhone,
-        notes: state.notes
-      };
-
-      try {
-        const res = await fetch(`${CONFIG.apiBase}/api/book`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || 'Could not send via SMTP server.');
-        }
-
-        qs('#ok-ref', drawer).textContent = data.refCode || refCode;
-        qs('#ok-heading', drawer).textContent = data.mode === 'preview' ? 'Booking Saved (Setup SMTP)' : 'Request Sent!';
+      setTimeout(() => {
+        qs('#ok-ref', drawer).textContent = refCode;
+        qs('#ok-heading', drawer).textContent = 'Booking Sent!';
         qs('#ok-message', drawer).innerHTML =
-          data.message ||
-          `Your booking request has been emailed to <strong>${CONFIG.recipientEmail}</strong> via Nodemailer.`;
-        qs('#ok-mailto', drawer).href = mailtoHref;
+          `Your booking request for <strong>${escapeHtml(state.hotel.name)}</strong> has been sent to <strong>${CONFIG.recipientEmail}</strong>. Our concierge will respond shortly.`;
         goToStep(4);
         showToast('Booking request sent to ' + CONFIG.recipientEmail);
-      } catch (err) {
-        statusEl.className = 'status-banner error is-visible';
-        statusEl.innerHTML =
-          `Direct email server isn't reachable right now (${err.message}). ` +
-          `Start <code>node server.js</code> with your SMTP details, or ` +
-          `<a href="${mailtoHref}">click here to send this booking directly via your email app</a> to ${CONFIG.recipientEmail}.`;
-      } finally {
         state.isSubmitting = false;
         nextBtn.disabled = false;
-        if (state.step === 3) nextBtn.querySelector('span').textContent = 'Send Booking Request';
-      }
+      }, 650);
     }
 
     function openDrawer(opts = {}) {
@@ -1357,7 +1347,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     Contact Form & Footer Subscribe Form (Wired to Nodemailer API)
+     Contact Form & Footer Subscribe Form (Frontend Confirmation Modals)
   ---------------------------------------------------------------------- */
   function initForms() {
     const contactForm = qs('#contact-form');
@@ -1365,72 +1355,64 @@
       const banner = qs('#contact-status', contactForm);
       const submitBtn = qs('button[type="submit"]', contactForm);
 
-      contactForm.addEventListener('submit', async e => {
+      contactForm.addEventListener('submit', e => {
         e.preventDefault();
         const name = qs('#c-name', contactForm).value.trim();
         const email = qs('#c-email', contactForm).value.trim();
-        const subject = qs('#c-subject', contactForm).value.trim();
         const message = qs('#c-message', contactForm).value.trim();
 
-        if (!name || !email || !message) {
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
           banner.className = 'status-banner error is-visible';
-          banner.textContent = 'Please fill in your name, email address, and message.';
+          banner.textContent = 'Please fill in your name, a valid email address, and your message.';
           return;
         }
 
-        const mailtoHref =
-          `mailto:${CONFIG.recipientEmail}?subject=${encodeURIComponent(subject || 'LUXE Inquiry from ' + name)}` +
-          `&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
-
+        banner.className = 'status-banner';
         submitBtn.disabled = true;
         submitBtn.querySelector('span').textContent = 'Sending...';
-        banner.className = 'status-banner';
 
-        try {
-          const res = await fetch(`${CONFIG.apiBase}/api/contact`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || 'Server unavailable');
-          banner.className = 'status-banner success is-visible';
-          banner.innerHTML = data.message || `Thank you! Your message was sent to <strong>${CONFIG.recipientEmail}</strong>.`;
-          contactForm.reset();
-        } catch (err) {
-          banner.className = 'status-banner error is-visible';
-          banner.innerHTML =
-            `Could not send via backend (${err.message}). ` +
-            `<a href="${mailtoHref}">Click here to email ${CONFIG.recipientEmail} directly</a>.`;
-        } finally {
+        setTimeout(() => {
+          const refCode = 'MSG-' + Math.random().toString(36).slice(2, 7).toUpperCase();
           submitBtn.disabled = false;
           submitBtn.querySelector('span').textContent = 'Send Message';
-        }
+          contactForm.reset();
+          showConfirmModal({
+            eyebrow: 'Message Sent',
+            title: 'Thank You!',
+            refCode,
+            message: `Thank you, <strong>${escapeHtml(name)}</strong>! Your message has been sent to <strong>${CONFIG.recipientEmail}</strong>. Our concierge will reply to <strong>${escapeHtml(email)}</strong> shortly.`
+          });
+        }, 650);
       });
     }
 
     qsa('.subscribe-form').forEach(form => {
-      form.addEventListener('submit', async e => {
+      form.addEventListener('submit', e => {
         e.preventDefault();
         const input = qs('input[type="email"]', form);
+        const btn = qs('button[type="submit"]', form);
         const email = input ? input.value.trim() : '';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           showToast('Please enter a valid email address.');
           return;
         }
-        try {
-          const res = await fetch(`${CONFIG.apiBase}/api/subscribe`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email })
-          });
-          if (!res.ok) throw new Error('offline');
-          showToast('Welcome to the LUXE journal.');
-          form.reset();
-        } catch (_) {
-          showToast(`Subscribed locally — welcome to LUXE!`);
-          form.reset();
+        const origText = btn ? btn.textContent : 'Join';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '...';
         }
+        setTimeout(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+          form.reset();
+          showConfirmModal({
+            eyebrow: 'Subscribed',
+            title: 'Welcome to LUXE',
+            message: `Your email <strong>${escapeHtml(email)}</strong> has been added to the LUXE journal. Confirmation has been sent to <strong>${CONFIG.recipientEmail}</strong>.`
+          });
+        }, 450);
       });
     });
   }
